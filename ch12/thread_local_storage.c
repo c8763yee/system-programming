@@ -4,16 +4,16 @@
 
 volatile int global=0;
 pthread_mutex_t mutex;
-__thread int thread_local = 0;
+__thread int thread_localval = 0;
 
 void thread(void) {
 	int i;
 	for (i=0; i<1000000000; i++)
-		thread_local+=1;
-	printf("@thread_local = %p\n", &thread_local);
+		thread_localval+=1;
+	printf("@thread_local = %p\n", &thread_localval);
 		
 	pthread_mutex_lock(&mutex);
-		global+=thread_local;
+		global+=thread_localval;
 	pthread_mutex_unlock(&mutex);
 }
 
